@@ -1,3 +1,5 @@
+import { cfFetch } from '@/utils/cfFetch';
+
 // Check if caching is enabled via environment variable (disabled by default)
 const isCacheDisabled = () => process.env.ENABLE_CACHE !== 'true';
 
@@ -111,7 +113,7 @@ async function prefetchSegment(url: string, headers: HeadersInit) {
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await cfFetch(url, {
       method: 'GET',
       headers: {
         'User-Agent':
@@ -225,7 +227,7 @@ async function proxyM3U8(
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await cfFetch(url, {
       headers: {
         'User-Agent':
           'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0',

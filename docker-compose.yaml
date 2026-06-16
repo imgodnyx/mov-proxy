@@ -11,6 +11,7 @@ services:
     environment:
       PORT: "3000"
       NODE_ENV: production
+      CF_BYPASS_URL: "https://cloudflarebypassforscraping-y5ar.onrender.com"
       # ── Authentication (both must be set together) ─────────────────────────
       # TURNSTILE_SECRET: ""   # Cloudflare Turnstile secret key
       # JWT_SECRET: ""         # HS256 signing secret (min 32 chars recommended)

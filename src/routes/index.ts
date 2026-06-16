@@ -1,6 +1,7 @@
 import { getBodyBuffer } from '@/utils/body';
 import { getProxyHeaders, getAfterResponseHeaders } from '@/utils/headers';
 import { createTokenIfNeeded, isAllowedToMakeRequest } from '@/utils/turnstile';
+import { cfFetch } from '@/utils/cfFetch';
 
 /** CORS headers returned on every preflight and proxied response. */
 const CORS_PREFLIGHT_HEADERS: HeadersInit = {
@@ -47,7 +48,7 @@ export default defineEventHandler(async (event) => {
   const token = await createTokenIfNeeded(event);
 
   try {
-    const upstream = await fetch(destination, {
+    const upstream = await cfFetch(destination, {
       method: event.method,
       redirect: 'follow',
       headers: getProxyHeaders(event.headers),

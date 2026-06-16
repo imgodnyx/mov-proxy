@@ -1,3 +1,4 @@
+import { cfFetch } from '@/utils/cfFetch';
 import { getCachedSegment } from './m3u8-proxy';
 
 // Check if caching is enabled via environment variable (disabled by default)
@@ -77,7 +78,7 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const upstream = await fetch(url, {
+    const upstream = await cfFetch(url, {
       method: 'GET',
       headers: fetchHeaders,
     });
